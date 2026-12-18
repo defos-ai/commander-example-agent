@@ -6,7 +6,7 @@
   examples from the defaults in importable missions.
 - Replace or remove the starter mission for a new agent. Update the Compose
   import configuration, public tests and documentation to use the new definition.
-- Use Commander v0.9.0 typed `policies`: `continuation`, `completion` and `sharing`.
+- Use Commander v0.9.2 typed `policies`: `continuation`, `completion` and `sharing`.
   Do not add legacy root `rules`, `completion`, placement or `policies.session` fields.
 - Keep `objectives` a nonempty ordered array of nonblank strings; every entry
   applies. Steps retain their singular `objective` field.
