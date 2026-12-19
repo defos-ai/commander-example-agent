@@ -21,9 +21,9 @@ Changes since example-agent v0.6.0.
 
 - Version tags are the only version source. Every push to `main` is tagged
   with the next patch version, and releases run on the version tag.
-- **Make release** has a single `version` input that defaults to `next`, the
-  newest tag plus one patch. Enter a new `vMAJOR.MINOR.PATCH` for a minor or
-  major release, or `latest` to rerun the newest tag. A new release is
+- **Make release** has a single optional `version` input; left empty, it
+  releases the newest tag plus one patch. Enter a new `vMAJOR.MINOR.PATCH` for
+  a minor or major release, or an existing tag to rerun it. A new release is
   prepared from `docs/releases/next.md`, committed and tagged on `main`.
 - The GitHub release description comes from the version's release note
   instead of generated notes.

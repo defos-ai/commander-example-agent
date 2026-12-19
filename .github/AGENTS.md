@@ -30,13 +30,13 @@ Follow the root `AGENTS.md`. Keep reusable release jobs and their safeguards int
   tags every push to `main` with the next patch version through
   the [version-tags](actions/version-tags) action; never create, move or delete
   version tags by hand.
-- `make-release.yml` has one input, `version`, defaulting to `next` (the
-  newest version tag plus one patch). Run from `main` with a new version, its
+- `make-release.yml` has one optional input, `version`; left empty, it takes
+  the newest version tag plus one patch. Run from `main` with a new version, its
   `resolve` job prepares the release (`docs/releases/next.md` becomes the
   version's note, internal Go requirements become the version), has GitHub
   commit it on top of the starting `main` commit, tags that commit and
-  dispatches the release on the tag; `latest` or an existing tag reruns a
-  tagged release. The release itself runs only on the tag: `prepare` starts
+  dispatches the release on the tag; an existing tag reruns a tagged
+  release. The release itself runs only on the tag: `prepare` starts
   with the `Verify release tag` step, every other job depends on `prepare`,
   and every checkout uses `github.sha`. Commander's builder validates this shape and
   dispatches releases directly on the tag; never bypass preparation through
