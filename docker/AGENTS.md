@@ -14,9 +14,9 @@
 - Deployments supply `BUS_URL` and `STORAGE_URL` through environment variables
   or flags. Do not add connection defaults or credentials to the Dockerfile.
 - `ARG VERSION` stamps the root package's `Version` through
-  `-ldflags "-X $(go list -m).Version=${VERSION}"`. Only `push.yml` passes it,
-  from the release `version` input; local builds stay unstamped and register an
-  empty version. Do not add version defaults here or to build scripts.
+  `-ldflags "-X github.com/defos-ai/commander-example-agent.Version=${VERSION}"`.
+  Only `push.yml` passes it, from the release `version` input; local builds stay
+  unstamped and register an empty version. Do not add version defaults here or to build scripts.
 - Keep the executable as the entrypoint so flags, help and shutdown signals
   reach the agent directly.
 - Preserve builder-platform compilation and release support for both
