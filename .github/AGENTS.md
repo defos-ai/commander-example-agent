@@ -30,12 +30,15 @@ Follow the root `AGENTS.md`. Keep reusable release jobs and their safeguards int
   tags every push to `main` with the next patch version through
   the [version-tags](actions/version-tags) action; never create, move or delete
   version tags by hand.
-- `make-release.yml` has one input, `version`, defaulting to `latest` (the
-  newest version tag). Run from `main`, its `resolve` job tags a new
-  `vMAJOR.MINOR.PATCH` on `main` if needed and dispatches the release on that
-  tag. The release itself runs only on the tag: `prepare` starts with the
-  `Verify release tag` step, every other job depends on `prepare`, and every
-  checkout uses `github.sha`. Commander's builder validates this shape and
+- `make-release.yml` has one input, `version`, defaulting to `next` (the
+  newest version tag plus one patch). Run from `main` with a new version, its
+  `resolve` job prepares the release (`docs/releases/next.md` becomes the
+  version's note, internal Go requirements become the version), has GitHub
+  commit it on top of the starting `main` commit, tags that commit and
+  dispatches the release on the tag; `latest` or an existing tag reruns a
+  tagged release. The release itself runs only on the tag: `prepare` starts
+  with the `Verify release tag` step, every other job depends on `prepare`,
+  and every checkout uses `github.sha`. Commander's builder validates this shape and
   dispatches releases directly on the tag; never bypass preparation through
   conditions or ignored errors.
 - Run `test.yml` (unit then integration), `build-binaries.yml` (native test/build/
@@ -49,8 +52,9 @@ Follow the root `AGENTS.md`. Keep reusable release jobs and their safeguards int
   with an unbumped requirement on the repository's own Go modules or a
   module tag on another commit, or whose executable `--version`, `agent.yaml` or image label
   disagrees.
-- Release notes live in `docs/releases/note-<version>.md`. `push.yml` uses its
-  `## example-agent <version>` section as the GitHub release description; see
+- Write release notes in `docs/releases/next.md` with `vNEXT` for the version;
+  Make release turns it into `docs/releases/note-<version>.md`. `push.yml` uses
+  its `## example-agent <version>` section as the GitHub release description; see
   [docs/releases/AGENTS.md](../docs/releases/AGENTS.md).
 - Publish with `GITHUB_TOKEN`. Push the image under a run-specific build tag,
   generate its digest-pinned manifest, attach binaries/manifest/LICENSE to a draft,

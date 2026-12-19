@@ -1,23 +1,26 @@
 # Releases
 
-| Version | Notes |
-| --- | --- |
-| [v0.7.0](note-v0.7.0.md) | Pending release. Commander v0.9.2 and release version reporting. |
+<!-- release notes -->
 
 Earlier versions: [GitHub release history](https://github.com/defos-ai/commander-example-agent/releases)
 
 ## Publish
 
-Commit `note-<version>.md` with a `## example-agent <version>` section and
-link it in the table above. The workflow uses that section as the GitHub
-release description.
+Write the notes in `next.md` with a `## example-agent vNEXT` section, using
+the literal `vNEXT` wherever the version goes. The workflow uses that section as
+the GitHub release description.
 
-Every push to `main` is tagged with the next patch version. To publish one,
-commit its `note-<version>.md` first: write the note for the next patch so the
-push that adds it receives that tag. Then run **Make release** from `main`; its
-only input, `version`, defaults to `latest`, the newest tag. Enter a new
-`vMAJOR.MINOR.PATCH` instead for a minor or major release; the workflow tags
-`main` with it first. The release runs on the version tag, stamps the
+Every push to `main` is tagged with the next patch version. To publish, run
+**Make release** from `main`; its only input, `version`, defaults to `next`,
+the newest tag plus one patch. Enter a new `vMAJOR.MINOR.PATCH` for a minor or
+major release; `latest` or an existing tag reruns a tagged release. For a new
+version the workflow turns `next.md` into `note-<version>.md` with `vNEXT`
+replaced, links it above, sets requirements on the repository's own Go modules
+to the version and has GitHub commit that as a verified commit on top of the
+`main` commit it started from (refused if `main` moved meanwhile), then tags
+it. Preview that locally with
+`bash .github/actions/version-tags/version-tags.sh prepare vX.Y.Z` and discard
+the changes. The release runs on the version tag, stamps the
 executables, the image and `agent.yaml`, and
 the [release-version](../../.github/actions/release-version) action blocks it if the
 note is missing, the version is written outside `docs/releases/`, or an asset
