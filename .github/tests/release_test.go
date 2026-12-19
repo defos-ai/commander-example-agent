@@ -79,7 +79,7 @@ func TestReleaseMetadataRejectsInvalidInputs(t *testing.T) {
 	}
 	for _, repository := range []string{"", "owner", "https://github.com/owner/repo", "owner/repo/extra", "owner/repo@v1.0.0"} {
 		t.Run("repository/"+repository, func(t *testing.T) {
-			assertFailure(t, fixture(t), "metadata", "--version", "v0.1.0", "--repository", repository)
+			assertFailure(t, fixture(t), "metadata", "--version", "v9.9.9", "--repository", repository)
 		})
 	}
 	for _, declaration := range []string{
@@ -93,7 +93,7 @@ func TestReleaseMetadataRejectsInvalidInputs(t *testing.T) {
 		t.Run(declaration, func(t *testing.T) {
 			directory := fixture(t)
 			writeFile(t, filepath.Join(directory, "agent.go"), "package example\n"+declaration+"\n")
-			assertFailure(t, directory, "metadata", "--version", "v0.1.0", "--repository", "owner/repo")
+			assertFailure(t, directory, "metadata", "--version", "v9.9.9", "--repository", "owner/repo")
 		})
 	}
 }
@@ -111,7 +111,7 @@ func TestReleaseManifest(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	value, err := manifest.Parse(contents, "v0.1.0")
+	value, err := manifest.Parse(contents, "v9.9.9")
 	if err != nil {
 		t.Fatalf("manifest is incompatible with Commander: %v", err)
 	}
@@ -235,7 +235,7 @@ func assetName(platform, arch string) string {
 }
 
 func manifestArgs() []string {
-	return []string{"manifest", "--version", "v0.1.0", "--repository", "ExampleOrg/repo", "--digest", "sha256:" + strings.Repeat("a", 64), "--assets", "dist"}
+	return []string{"manifest", "--version", "v9.9.9", "--repository", "ExampleOrg/repo", "--digest", "sha256:" + strings.Repeat("a", 64), "--assets", "dist"}
 }
 
 func writeFile(t *testing.T, path, value string) {

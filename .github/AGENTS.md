@@ -28,7 +28,7 @@ Follow the root `AGENTS.md`. Keep reusable release jobs and their safeguards int
 
 - Version tags are the only version source. [bump-version.yml](workflows/bump-version.yml)
   tags every push to `main` with the next patch version through
-  the [version-tags](https://github.com/defos-ai/gh-actions) action; never create, move or delete
+  the [version-tags](actions/version-tags) action; never create, move or delete
   version tags by hand.
 - `make-release.yml` has one input, `version`, defaulting to `latest` (the
   newest version tag). Run from `main`, its `resolve` job tags a new
@@ -44,10 +44,10 @@ Follow the root `AGENTS.md`. Keep reusable release jobs and their safeguards int
   as the Docker build argument, both via
   `-X github.com/defos-ai/commander-example-agent.Version`, and sets the OCI
   source, revision and version labels. Local builds and scripts never stamp a
-  version. The [release-version](https://github.com/defos-ai/gh-actions) action blocks a release without its release note, with a version
+  version. The [release-version](actions/release-version) action blocks a release without its release note, with a version
   default in a workflow, with the version written outside `docs/releases/`,
-  with an unbumped requirement on the repository's own Go modules or a missing
-  module tag, or whose executable `--version`, `agent.yaml` or image label
+  with an unbumped requirement on the repository's own Go modules or a
+  module tag on another commit, or whose executable `--version`, `agent.yaml` or image label
   disagrees.
 - Release notes live in `docs/releases/note-<version>.md`. `push.yml` uses its
   `## example-agent <version>` section as the GitHub release description; see
