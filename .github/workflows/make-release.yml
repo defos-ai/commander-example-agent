@@ -8,7 +8,6 @@ on:
         description: New version (vMAJOR.MINOR.PATCH)
         type: string
         required: true
-        default: v0.7.0
       expected_commit:
         description: Expected source commit (optional for manual releases)
         type: string
@@ -46,16 +45,21 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
-      - name: Validate version and package names
+      - name: Validate version, package names and release notes
         id: package
         env:
           VERSION: ${{ inputs.version }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           GOWORK: 'off'
           GOTOOLCHAIN: local
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           test "$GITHUB_REF" = "refs/heads/$DEFAULT_BRANCH"
+          bash .github/scripts/release-version.sh source "$VERSION"
           metadata=$(go run ./.github/scripts/release.go metadata --version "$VERSION" --repository "$GITHUB_REPOSITORY")
+          agent_type=$(jq -er '.type' <<< "$metadata")
+          bash .github/scripts/release-notes.sh "docs/releases/note-$VERSION.md" "$agent_type $VERSION" > /dev/null
           echo "metadata=$metadata" >> "$GITHUB_OUTPUT"
 
   tests:
@@ -111,6 +115,7 @@ jobs:
         run: |
           go run ./.github/scripts/release.go manifest --version "$VERSION" --repository "$GH_REPO" --digest "$DIGEST" --assets dist
           cp LICENSE dist/LICENSE
+          bash .github/scripts/release-version.sh assets "$VERSION" dist
       - name: Attach assets to the draft
         shell: bash
         run: |
@@ -137,6 +142,8 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Check the image version label
+        run: bash .github/scripts/release-version.sh image "$VERSION" "$IMAGE@$DIGEST"
       - name: Publish the version
         run: |
           test "$(gh release view "$VERSION" --json isDraft --jq '.isDraft')" = true

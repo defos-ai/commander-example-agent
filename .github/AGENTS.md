@@ -41,6 +41,13 @@ Follow the root `AGENTS.md`. Keep reusable release jobs and their safeguards int
   both via `-X github.com/defos-ai/commander-example-agent.Version`, and sets
   the OCI source, revision and version labels. Local builds and scripts never
   stamp a version.
+  [release-version.sh](scripts/release-version.sh), identical in every agent
+  repository, fails a release whose version is written outside `docs/releases/`
+  or disagrees with an executable's `--version`, `agent.yaml` or the image's
+  version label.
+- Release notes live in `docs/releases/note-<version>.md`. `push.yml` uses its
+  `## example-agent <version>` section as the GitHub release description; see
+  [docs/releases/AGENTS.md](../docs/releases/AGENTS.md).
 - Publish with `GITHUB_TOKEN`. Push the image under a run-specific build tag,
   generate its digest-pinned manifest, attach binaries/manifest/LICENSE to a draft,
   then assign the version image tag and publish. Only complete publication may
