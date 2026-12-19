@@ -26,25 +26,29 @@ Follow the root `AGENTS.md`. Keep reusable release jobs and their safeguards int
 
 ## Release workflow
 
-- `make-release.yml` accepts stable `vMAJOR.MINOR.PATCH` on the default branch.
-  Run `test.yml` (unit then integration), `build-binaries.yml` (native test/build/
-  help on six platforms), then `push.yml`. Build/push remain reusable-only; every
-  job checks out the triggering SHA.
-- Preserve optional `expected_commit` and `request_id` builder dispatch inputs.
-  The first `prepare` step rejects a nonempty expected commit unlike `GITHUB_SHA`,
-  before checkout or dependent jobs. Every release job depends on successful
-  preparation; never bypass it through conditions or ignored errors. Include the
-  request ID in `run-name` for uncertain-dispatch recovery. Manual version-only
-  dispatch remains available.
-- The `version` input is the single version source. `build-binaries.yml` stamps
-  native binaries and `push.yml` passes `VERSION` as the Docker build argument,
-  both via `-X github.com/defos-ai/commander-example-agent.Version`, and sets
-  the OCI source, revision and version labels. Local builds and scripts never
-  stamp a version.
-  [release-version.sh](scripts/release-version.sh), identical in every agent
-  repository, fails a release whose version is written outside `docs/releases/`
-  or disagrees with an executable's `--version`, `agent.yaml` or the image's
-  version label.
+- Version tags are the only version source. [bump-version.yml](workflows/bump-version.yml)
+  tags every push to `main` with the next patch version through
+  the [version-tags](https://github.com/defos-ai/gh-actions) action; never create, move or delete
+  version tags by hand.
+- `make-release.yml` has one input, `version`, defaulting to `latest` (the
+  newest version tag). Run from `main`, its `resolve` job tags a new
+  `vMAJOR.MINOR.PATCH` on `main` if needed and dispatches the release on that
+  tag. The release itself runs only on the tag: `prepare` starts with the
+  `Verify release tag` step, every other job depends on `prepare`, and every
+  checkout uses `github.sha`. Commander's builder validates this shape and
+  dispatches releases directly on the tag; never bypass preparation through
+  conditions or ignored errors.
+- Run `test.yml` (unit then integration), `build-binaries.yml` (native test/build/
+  help on six platforms), then `push.yml`. Build/push remain reusable-only.
+- `build-binaries.yml` stamps native binaries and `push.yml` passes `VERSION`
+  as the Docker build argument, both via
+  `-X github.com/defos-ai/commander-example-agent.Version`, and sets the OCI
+  source, revision and version labels. Local builds and scripts never stamp a
+  version. The [release-version](https://github.com/defos-ai/gh-actions) action blocks a release without its release note, with a version
+  default in a workflow, with the version written outside `docs/releases/`,
+  with an unbumped requirement on the repository's own Go modules or a missing
+  module tag, or whose executable `--version`, `agent.yaml` or image label
+  disagrees.
 - Release notes live in `docs/releases/note-<version>.md`. `push.yml` uses its
   `## example-agent <version>` section as the GitHub release description; see
   [docs/releases/AGENTS.md](../docs/releases/AGENTS.md).
