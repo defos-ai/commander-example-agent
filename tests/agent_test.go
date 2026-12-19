@@ -44,3 +44,24 @@ func TestAgentsHaveIndependentCatalogs(t *testing.T) {
 		}
 	}
 }
+
+func TestAgentVersionDefaultsToStampedVersion(t *testing.T) {
+	store, err := fsartifacts.NewArtifactFileFsStore(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	stamped, err := exampleagent.NewAgent(agent.AgentConfig{ArtifactFileStore: store})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := stamped.Describe().Version; got != exampleagent.Version {
+		t.Fatalf("expected build version %q, got %q", exampleagent.Version, got)
+	}
+	supplied, err := exampleagent.NewAgent(agent.AgentConfig{ArtifactFileStore: store, Version: "v9.9.9"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := supplied.Describe().Version; got != "v9.9.9" {
+		t.Fatalf("expected supplied version to win, got %q", got)
+	}
+}

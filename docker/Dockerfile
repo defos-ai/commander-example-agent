@@ -5,9 +5,10 @@ ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off
 COPY go.mod go.sum ./
 RUN --mount=type=cache,target=/go/pkg/mod go mod download
 COPY . .
+ARG VERSION
 RUN --mount=type=cache,target=/root/.cache/go-build \
     --mount=type=cache,target=/go/pkg/mod \
-    go build -trimpath -buildvcs=false -o /out/commander-example-agent ./cmd
+    go build -trimpath -buildvcs=false -ldflags="-X $(go list -m).Version=${VERSION}" -o /out/commander-example-agent ./cmd
 
 FROM debian:bookworm-slim
 RUN apt-get update \

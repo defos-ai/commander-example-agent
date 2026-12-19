@@ -66,6 +66,7 @@ jobs:
     needs: [prepare, tests]
     uses: ./.github/workflows/build-binaries.yml
     with:
+      version: ${{ inputs.version }}
       binary: ${{ fromJSON(needs.prepare.outputs.metadata).binary }}
 
   image:

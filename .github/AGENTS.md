@@ -36,6 +36,10 @@ Follow the root `AGENTS.md`. Keep reusable release jobs and their safeguards int
   preparation; never bypass it through conditions or ignored errors. Include the
   request ID in `run-name` for uncertain-dispatch recovery. Manual version-only
   dispatch remains available.
+- The `version` input is the single version source. `build-binaries.yml` stamps
+  native binaries and `push.yml` passes `VERSION` as the Docker build argument,
+  both via `-X $(go list -m).Version`, and sets the OCI source, revision and
+  version labels. Local builds and scripts never stamp a version.
 - Publish with `GITHUB_TOKEN`. Push the image under a run-specific build tag,
   generate its digest-pinned manifest, attach binaries/manifest/LICENSE to a draft,
   then assign the version image tag and publish. Only complete publication may

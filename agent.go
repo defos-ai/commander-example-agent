@@ -10,9 +10,15 @@ import (
 
 const AgentType agent.AgentType = "example-agent"
 
+// Version is set by release builds and stays empty in unstamped builds.
+var Version string
+
 // NewAgent registers a fresh action catalog for each agent instance.
 func NewAgent(config agent.AgentConfig) (*agent.Agent, error) {
 	config.Type = AgentType
+	if config.Version == "" {
+		config.Version = Version
+	}
 	if config.Responsibilities == nil {
 		config.Responsibilities = Responsibilities()
 	}
