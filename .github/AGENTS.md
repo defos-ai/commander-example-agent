@@ -21,7 +21,7 @@ Follow the root `AGENTS.md`. Keep reusable release jobs and their safeguards int
 - Share `Dependencies()` with runtime registration. Keep it empty when no external
   software is needed; declarations do not install prerequisites or establish readiness.
 - `go mod tidy` skips this hidden directory. Restore renderer dependencies with
-  `go get github.com/defos-ai/commander/framework/agent/manifest@v0.9.2` and explicitly
+  `go get github.com/defos-ai/commander/framework/agent/manifest@v0.11.6` and explicitly
   test/vet `.github/scripts` and `.github/tests` from the repository root.
 
 ## Release workflow

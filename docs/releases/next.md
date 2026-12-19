@@ -8,8 +8,8 @@ Changes since example-agent v0.6.0.
 
 ### Changes
 
-- Built against Commander framework and providers v0.9.2. The demo and
-  integration stack and the mission examples use Commander v0.9.2.
+- Built against Commander framework and providers v0.11.6. The demo and
+  integration stack and the mission examples use Commander v0.11.6.
 - The agent reports its release version. Release builds stamp the tag into the
   native executables and the Docker image, which send it when they register
   with Commander; Admin shows it in the agent snapshot's **Version** field.

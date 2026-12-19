@@ -92,13 +92,13 @@ Replace it freely when creating an agent for a different purpose.
 Use Go 1.26.7 or newer. Run the unit/race/vet checks and, when relevant, the
 **dedicated** Compose integration workflow in [tests/AGENTS.md](tests/AGENTS.md).
 
-Published modules and demo images pin Commander `v0.9.2`; Go uses semantic versions,
+Published modules and demo images pin Commander `v0.11.6`; Go uses semantic versions,
 not Docker `stable`. Upgrade hosts and rebuilt agents together and reconnect MCP
-clients. Preserve retained state and its original encryption key; v0.9.2 requires
+clients. Preserve retained state and its original encryption key; v0.11.6 requires
 no saved-format migration. Legacy v0.4.0 missions still need explicit removal of
 `policies.session` and `create` session contracts must use `open`/`use` instead.
 See the [session migration](https://github.com/defos-ai/commander/releases/tag/v0.4.1)
-and [v0.9.2 notes](https://github.com/defos-ai/commander/releases/tag/v0.9.2).
+and [v0.11.6 notes](https://github.com/defos-ai/commander/releases/tag/v0.11.6).
 
 For framework development, use an ignored `go.work` with this module and the
 checkout's `framework`, `providers/fs`, `providers/rabbitmq`, `providers/s3`, mapping
@@ -108,7 +108,7 @@ or add local replacements to `go.mod`. Docker and CI use `GOWORK=off`.
 Before changing pins/images, verify published downloads, tests and the documented
 Compose run without a workspace; retain checksums. `go mod tidy` skips `.github`:
 restore renderer dependencies with
-`go get github.com/defos-ai/commander/framework/agent/manifest@v0.9.2`, then explicitly
+`go get github.com/defos-ai/commander/framework/agent/manifest@v0.11.6`, then explicitly
 test/vet `.github/scripts` and `.github/tests`. Keep the comment-only
 `agent.yaml.tmpl` marker required by the v0.2.0 builder; manifest details live in
 [.github/AGENTS.md](.github/AGENTS.md).
