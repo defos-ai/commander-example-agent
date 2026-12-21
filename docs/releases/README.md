@@ -1,6 +1,7 @@
 # Releases
 
 <!-- release notes -->
+- [v0.6.10](note-v0.6.10.md)
 
 Earlier versions: [GitHub release history](https://github.com/defos-ai/commander-example-agent/releases)
 

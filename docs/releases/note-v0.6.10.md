@@ -1,8 +1,8 @@
-# Release vNEXT
+# Release v0.6.10
 
 Status: Pending release.
 
-## example-agent vNEXT
+## example-agent v0.6.10
 
 Changes since example-agent v0.6.0.
 
