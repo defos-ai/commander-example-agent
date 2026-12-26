@@ -3,6 +3,7 @@ package actions
 import (
 	"context"
 	"net/http"
+	"time"
 
 	"github.com/defos-ai/commander-example-agent/internal/hn"
 	"github.com/defos-ai/commander/framework/agent/action"
@@ -10,7 +11,7 @@ import (
 )
 
 const FetchHNStoriesName = "fetch-hn-stories"
-const FetchHNStoriesDescription = "Fetch up to 20 public Hacker News stories, checkpoint the snapshot for execution retries and propose filtering their titles."
+const FetchHNStoriesDescription = "Fetch up to 20 public Hacker News stories, checkpoint the snapshot for execution retries, report each story and propose filtering their titles."
 
 // A supplied client lets embedding hosts use local fixtures without changing task inputs.
 func NewFetchHNStories(client *http.Client) (*action.Func[HNFetchInput, HNStoryBatch], error) {
@@ -26,7 +27,10 @@ func NewFetchHNStories(client *http.Client) (*action.Func[HNFetchInput, HNStoryB
 				for _, story := range stories {
 					batch.Stories = append(batch.Stories, HNStory{ID: story.ID, Title: story.Title, URL: story.URL, Score: story.Score, Comments: story.Comments})
 				}
-				return batch.Validate()
+				if err := batch.Validate(); err != nil {
+					return err
+				}
+				return reportStories(ctx, batch.Stories, time.Now().UTC())
 			})
 			return batch, err
 		},

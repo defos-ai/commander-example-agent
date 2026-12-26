@@ -18,6 +18,12 @@
   score, descending comment count, then ascending ID.
 - Use stable question keys and validate answers. HN is public and needs no
   credentials; demonstrate secret requests only for capabilities that need them.
+- Send facts that systems outside Commander need through `action.SendMessage`, and
+  list every type in `MessageTypes()`; an undeclared type is refused. Treat
+  `action.ErrOutboundUnavailable` as nothing to report to, so that actions still
+  run standalone, and return every other error. The starter's
+  `fetch-hn-stories` sends `story.observed/v1` for each story, and again when it
+  runs again: receivers ignore only repeated message IDs.
 - Honor context cancellation and return errors before proposing follow-up work.
   The controller selects executors and accepts results; actions do not finish
   operations or choose a specific agent instance.
