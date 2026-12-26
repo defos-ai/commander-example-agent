@@ -2,7 +2,8 @@
 
 A template for building agents for [DEFOS Commander](https://github.com/defos-ai/commander).
 The replaceable Hacker News example demonstrates questions, checkpoints,
-follow-up proposals and Markdown/JSON artifacts.
+messages to systems outside Commander, follow-up proposals and Markdown/JSON
+artifacts.
 
 ## Build your agent
 

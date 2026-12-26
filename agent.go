@@ -25,6 +25,9 @@ func NewAgent(config agent.AgentConfig) (*agent.Agent, error) {
 	if config.Dependencies == nil {
 		config.Dependencies = Dependencies()
 	}
+	if config.MessageTypes == nil {
+		config.MessageTypes = actions.MessageTypes()
+	}
 	if config.Actions == nil {
 		choose, err := actions.NewChooseHNTopics()
 		if err != nil {
